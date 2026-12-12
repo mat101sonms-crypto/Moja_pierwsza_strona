@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mateusz Sondej – wizytówka</title>
+  <meta name="description" content="Wizytówka internetowa Mateusza Sondeja">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Kolorowe "plamy" w tle, które powoli się poruszają -->
+  <div class="tlo" aria-hidden="true">
+    <span class="plama plama-1"></span>
+    <span class="plama plama-2"></span>
+    <span class="plama plama-3"></span>
+  </div>
+
+  <!-- Nagłówek z imieniem i nazwiskiem -->
+  <header class="naglowek">
+    <div class="avatar">MS</div>
+    <h1>Mateusz Sondej</h1>
+    <p class="podtytul">
+      <span id="pisanie"></span><span class="kursor">|</span>
+    </p>
+  </header>
+
+  <!-- Zakładki (menu) -->
+  <nav class="zakladki" aria-label="Zakładki">
+    <button class="zakladka aktywna" data-cel="o-mnie">O mnie</button>
+    <button class="zakladka" data-cel="uslugi">Usługi</button>
+    <button class="zakladka" data-cel="doswiadczenie">Doświadczenie</button>
+    <button class="zakladka" data-cel="wizytowka">Wizytówka</button>
+    <button class="zakladka" data-cel="kontakt">Kontakt</button>
+  </nav>
+
+  <main class="tresc">
+
+    <!-- Zakładka: O mnie -->
+    <section id="o-mnie" class="panel widoczny">
+      <h2>Cześć! 👋</h2>
+      <p>
+        Nazywam się <strong>Mateusz Sondej</strong>. Uczę się tworzyć strony internetowe
+        z pomocą sztucznej inteligencji (tzw. <em>vibe coding</em>). Ta strona to moja
+        pierwsza wizytówka w sieci.
+      </p>
+      <div class="liczniki">
+        <div class="licznik"><span class="liczba" data-do="12">0</span><span>projektów</span></div>
+        <div class="licznik"><span class="liczba" data-do="5">0</span><span>lat doświadczenia</span></div>
+        <div class="licznik"><span class="liczba" data-do="100">0</span><span>% zaangażowania</span></div>
+      </div>
+    </section>
+
+    <!-- Zakładka: Usługi -->
+    <section id="uslugi" class="panel">
+      <h2>Co mogę dla Ciebie zrobić?</h2>
+      <div class="kafelki">
+        <article class="kafelek">
+          <div class="ikona">🌐</div>
+          <h3>Strony wizytówki</h3>
+          <p>Proste, szybkie i czytelne strony dla firm i osób prywatnych.</p>
+        </article>
+        <article class="kafelek">
+          <div class="ikona">📱</div>
+          <h3>Wersja na telefon</h3>
+          <p>Każda strona dobrze wygląda na komputerze i na smartfonie.</p>
+        </article>
+        <article class="kafelek">
+          <div class="ikona">🤖</div>
+          <h3>Praca z AI</h3>
+          <p>Wykorzystuję sztuczną inteligencję, żeby pracować szybciej.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Zakładka: Doświadczenie -->
+    <section id="doswiadczenie" class="panel">
+      <h2>Moja droga</h2>
+      <ol class="os-czasu">
+        <li>
+          <span class="rok">2026</span>
+          <h3>Szkolenie z vibe codingu</h3>
+          <p>Nauka tworzenia stron z pomocą AI. Pierwsza strona na GitHubie.</p>
+        </li>
+        <li>
+          <span class="rok">2024</span>
+          <h3>Przykładowa firma sp. z o.o.</h3>
+          <p>Stanowisko przykładowe – obsługa klienta i projekty internetowe.</p>
+        </li>
+        <li>
+          <span class="rok">2021</span>
+          <h3>Początek przygody</h3>
+          <p>Pierwsze kroki z komputerami i internetem na poważnie.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Zakładka: Wizytówka (karta, która obraca się po kliknięciu) -->
+    <section id="wizytowka" class="panel">
+      <h2>Moja wizytówka</h2>
+      <p class="podpowiedz">Kliknij kartę, żeby ją obrócić 🔄</p>
+      <div class="karta" tabindex="0" role="button" aria-label="Obróć wizytówkę">
+        <div class="karta-srodek">
+          <div class="karta-przod">
+            <div class="karta-logo">MS</div>
+            <div>
+              <p class="karta-imie">Mateusz Sondej</p>
+              <p class="karta-rola">Twórca stron internetowych</p>
+            </div>
+          </div>
+          <div class="karta-tyl">
+            <p>📞 +48 123 456 789</p>
+            <p>✉️ mateusz@przyklad.pl</p>
+            <p>📍 Warszawa, Polska</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zakładka: Kontakt -->
+    <section id="kontakt" class="panel">
+      <h2>Kontakt</h2>
+      <p>Dane poniżej są <strong>przykładowe</strong> – to strona ćwiczeniowa.</p>
+      <ul class="kontakt-lista">
+        <li><span>📞 Telefon</span><a href="tel:+48123456789">+48 123 456 789</a></li>
+        <li><span>📱 Telefon 2</span><a href="tel:+48987654321">+48 987 654 321</a></li>
+        <li><span>✉️ E-mail</span><a href="mailto:mateusz@przyklad.pl">mateusz@przyklad.pl</a></li>
+        <li><span>📍 Adres</span><span>ul. Przykładowa 1, 00-001 Warszawa</span></li>
+        <li><span>🕒 Godziny</span><span>pon–pt, 9:00–17:00</span></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="stopka">
+    © 2026 Mateusz Sondej · strona przykładowa
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

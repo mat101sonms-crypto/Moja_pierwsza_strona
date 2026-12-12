@@ -1,0 +1,383 @@
+/* ===== Kolory strony (łatwo je tu zmienić) ===== */
+:root {
+  --tlo: #0f172a;
+  --karta: rgba(255, 255, 255, 0.08);
+  --tekst: #f1f5f9;
+  --tekst-slaby: #cbd5e1;
+  --akcent: #38bdf8;
+  --akcent-2: #a78bfa;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background: var(--tlo);
+  color: var(--tekst);
+  line-height: 1.7;
+  min-height: 100vh;
+  padding: 0 16px;
+  overflow-x: hidden;
+}
+
+/* ===== Ruchome plamy w tle ===== */
+.tlo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.plama {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+  animation: plywanie 18s ease-in-out infinite alternate;
+}
+
+.plama-1 { background: var(--akcent);   top: -120px; left: -100px; }
+.plama-2 { background: var(--akcent-2); bottom: -150px; right: -100px; animation-delay: -6s; }
+.plama-3 { background: #f472b6;         top: 40%; left: 50%; width: 300px; height: 300px; animation-delay: -12s; }
+
+@keyframes plywanie {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(80px, 60px) scale(1.15); }
+  100% { transform: translate(-60px, 100px) scale(0.9); }
+}
+
+/* ===== Nagłówek ===== */
+.naglowek {
+  text-align: center;
+  padding: 56px 0 24px;
+}
+
+.avatar {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--akcent), var(--akcent-2));
+  animation: pulsowanie 3s ease-in-out infinite;
+}
+
+@keyframes pulsowanie {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6); }
+  50%      { box-shadow: 0 0 0 18px rgba(56, 189, 248, 0); }
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  line-height: 1.2;
+}
+
+.podtytul {
+  font-size: 1.2rem;
+  color: var(--akcent);
+  min-height: 1.8em;
+}
+
+.kursor {
+  animation: miganie 0.8s step-end infinite;
+}
+
+@keyframes miganie {
+  50% { opacity: 0; }
+}
+
+/* ===== Zakładki ===== */
+.zakladki {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 28px;
+  max-width: 760px;
+}
+
+.zakladka {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--tekst);
+  background: var(--karta);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.zakladka:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.zakladka.aktywna {
+  background: linear-gradient(135deg, var(--akcent), var(--akcent-2));
+  color: #0f172a;
+  font-weight: 600;
+  border-color: transparent;
+}
+
+/* ===== Panele z treścią ===== */
+.tresc {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.panel {
+  display: none;
+  background: var(--karta);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 32px;
+  backdrop-filter: blur(10px);
+}
+
+.panel.widoczny {
+  display: block;
+  animation: wjazd 0.5s ease;
+}
+
+@keyframes wjazd {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  font-size: 1.7rem;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  color: var(--tekst-slaby);
+  font-size: 1.05rem;
+}
+
+strong { color: var(--tekst); }
+
+/* Liczniki w "O mnie" */
+.liczniki {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.licznik {
+  text-align: center;
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.liczba {
+  display: block;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--akcent);
+}
+
+/* Kafelki w "Usługi" */
+.kafelki {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.kafelek {
+  padding: 22px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  transition: transform 0.3s, background 0.3s;
+}
+
+.kafelek:hover {
+  transform: translateY(-8px) rotate(-1deg);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ikona {
+  font-size: 2.2rem;
+  animation: podskok 2.5s ease-in-out infinite;
+}
+
+.kafelek:nth-child(2) .ikona { animation-delay: 0.4s; }
+.kafelek:nth-child(3) .ikona { animation-delay: 0.8s; }
+
+@keyframes podskok {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* Oś czasu w "Doświadczenie" */
+.os-czasu {
+  list-style: none;
+  border-left: 3px solid var(--akcent);
+  padding-left: 24px;
+}
+
+.os-czasu li {
+  position: relative;
+  margin-bottom: 26px;
+}
+
+.os-czasu li::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 6px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--akcent-2);
+}
+
+.rok {
+  font-weight: 700;
+  color: var(--akcent);
+}
+
+/* ===== Obracana wizytówka ===== */
+.podpowiedz {
+  margin-bottom: 20px;
+}
+
+.karta {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1.75 / 1;
+  margin: 0 auto;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.karta-srodek {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.karta.obrocona .karta-srodek {
+  transform: rotateY(180deg);
+}
+
+.karta-przod,
+.karta-tyl {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 24px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.karta-przod {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: linear-gradient(135deg, #1e293b, #334155);
+  border: 1px solid var(--akcent);
+}
+
+.karta-logo {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #0f172a;
+  background: linear-gradient(135deg, var(--akcent), var(--akcent-2));
+}
+
+.karta-imie {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--tekst);
+}
+
+.karta-rola {
+  color: var(--akcent);
+}
+
+.karta-tyl {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--akcent), var(--akcent-2));
+  transform: rotateY(180deg);
+}
+
+.karta-tyl p {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* Lista kontaktowa */
+.kontakt-lista {
+  list-style: none;
+  margin-top: 18px;
+}
+
+.kontakt-lista li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.kontakt-lista a {
+  color: var(--akcent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.kontakt-lista a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Stopka ===== */
+.stopka {
+  text-align: center;
+  padding: 40px 0;
+  color: var(--tekst-slaby);
+  font-size: 0.9rem;
+}
+
+/* Na telefonie: trochę mniejsze odstępy */
+@media (max-width: 500px) {
+  .panel { padding: 22px; }
+  .karta-przod, .karta-tyl { padding: 16px; }
+  .karta-imie { font-size: 1.15rem; }
+}
+
+/* Dla osób, które wyłączyły animacje w systemie */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
